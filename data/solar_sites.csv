@@ -1,0 +1,21 @@
+site_id,site_name,city,state,segment,capacity_mw_dc
+SITE-01,Kutch Solar Park 01,Kutch,Gujarat,Utility-Scale,65.0
+SITE-02,Surendranagar Solar Park 02,Surendranagar,Gujarat,Utility-Scale,20.0
+SITE-03,Rajkot Solar Park 03,Rajkot,Gujarat,C&I,2.0
+SITE-04,Bharuch Solar Park 04,Bharuch,Gujarat,C&I,4.0
+SITE-05,Bikaner Solar Park 05,Bikaner,Rajasthan,Utility-Scale,35.0
+SITE-06,Jaisalmer Solar Park 06,Jaisalmer,Rajasthan,Utility-Scale,20.0
+SITE-07,Jodhpur Solar Park 07,Jodhpur,Rajasthan,Utility-Scale,50.0
+SITE-08,Barmer Solar Park 08,Barmer,Rajasthan,C&I,6.0
+SITE-09,Solapur Solar Park 09,Solapur,Maharashtra,Utility-Scale,80.0
+SITE-10,Pune Solar Park 10,Pune,Maharashtra,C&I,6.0
+SITE-11,Nagpur Solar Park 11,Nagpur,Maharashtra,C&I,8.0
+SITE-12,Rewa Solar Park 12,Rewa,Madhya Pradesh,Utility-Scale,65.0
+SITE-13,Indore Solar Park 13,Indore,Madhya Pradesh,C&I,8.0
+SITE-14,Tumkur Solar Park 14,Tumkur,Karnataka,Utility-Scale,35.0
+SITE-15,Hubballi Solar Park 15,Hubballi,Karnataka,C&I,2.0
+SITE-16,Tirunelveli Solar Park 16,Tirunelveli,Tamil Nadu,Utility-Scale,65.0
+SITE-17,Coimbatore Solar Park 17,Coimbatore,Tamil Nadu,C&I,6.0
+SITE-18,Warangal Solar Park 18,Warangal,Telangana,Utility-Scale,50.0
+SITE-19,Anantapur Solar Park 19,Anantapur,Andhra Pradesh,Utility-Scale,20.0
+SITE-20,Jhansi Solar Park 20,Jhansi,Uttar Pradesh,C&I,2.0

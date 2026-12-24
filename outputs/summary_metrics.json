@@ -1,0 +1,33 @@
+{
+  "total_pos": 3400,
+  "sqlite_verified_pos": 3400,
+  "solar_sites": 20,
+  "active_vendors": 28,
+  "total_actual_spend_cr": 929.01,
+  "total_budget_spend_cr": 926.59,
+  "net_ppv_lakhs": 242.0,
+  "net_ppv_pct": 0.26,
+  "overall_otd_pct": 54.6,
+  "avg_delay_days": 2.27,
+  "avg_quality_rejection_pct": 2.2,
+  "critical_delayed_pos_gt7d": 317,
+  "top_spend_category": "Solar PV Modules (TOPCon/PERC)",
+  "top_spend_category_share_pct": 66.5,
+  "class_a_categories": 2,
+  "vendor_tiers": {
+    "Tier B (Approved)": 13,
+    "Tier C (Watchlist)": 8,
+    "Tier A (Preferred)": 7
+  },
+  "best_vendor": {
+    "name": "SuryaVolt Supply",
+    "score": 88.5,
+    "otd_pct": 79.2
+  },
+  "watchlist_worst_vendor": {
+    "name": "KiranPower Supply",
+    "score": 32.8,
+    "otd_pct": 10.2
+  },
+  "excel_mis_report": "Solar_Procurement_MIS_Report.xlsx"
+}

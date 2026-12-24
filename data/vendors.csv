@@ -1,0 +1,29 @@
+vendor_id,vendor_name,primary_category,payment_terms
+VND-001,SuryaVolt Supply,Solar PV Modules (TOPCon/PERC),Net 45
+VND-002,HeliosGrid Supply,Solar PV Modules (TOPCon/PERC),Net 30
+VND-003,SolarisEdge Supply,Solar PV Modules (TOPCon/PERC),Net 60
+VND-004,SunPeak Supply,Solar PV Modules (TOPCon/PERC),Net 30
+VND-005,ApexRenew Supply,Solar PV Modules (TOPCon/PERC),Net 60
+VND-006,KiranPower Supply,String & Central Inverters,Net 30
+VND-007,NovaSteel Supply,String & Central Inverters,20% Adv / 80% LC
+VND-008,VoltEdge Supply,String & Central Inverters,Net 45
+VND-009,TerraStruct Supply,String & Central Inverters,Net 45
+VND-010,IndusCable Supply,Module Mounting Structures (MMS),Net 30
+VND-011,ShaktiGrid Supply,Module Mounting Structures (MMS),Net 30
+VND-012,GreenCore Supply,Module Mounting Structures (MMS),Net 30
+VND-013,AetherEnergy Supply,Module Mounting Structures (MMS),Net 30
+VND-014,BreezeLine Supply,DC & AC Solar Cables,Net 45
+VND-015,PrimeMMS Supply,DC & AC Solar Cables,Net 30
+VND-016,OhmTech Supply,DC & AC Solar Cables,Net 45
+VND-017,EcoSwitch Supply,DC & AC Solar Cables,Net 60
+VND-018,RadiantBOS Supply,Transformers & HT Switchgear,Net 60
+VND-019,ZenithSolar Supply,Transformers & HT Switchgear,Net 60
+VND-020,TridentPower Supply,Transformers & HT Switchgear,Net 60
+VND-021,DeccanEnergy Supply,BOS & Combiner Boxes,Net 45
+VND-022,WestCoast Supply,BOS & Combiner Boxes,Net 30
+VND-023,GatiInfra Supply,BOS & Combiner Boxes,Net 30
+VND-024,VayuVolt Supply,BOS & Combiner Boxes,20% Adv / 80% LC
+VND-025,AravalliSteel Supply,I&C Services (Civil & Elec),Net 30
+VND-026,MetroCable Supply,I&C Services (Civil & Elec),20% Adv / 80% LC
+VND-027,PeakPower Supply,I&C Services (Civil & Elec),Net 30
+VND-028,NarmadaEPC Supply,I&C Services (Civil & Elec),Net 45
