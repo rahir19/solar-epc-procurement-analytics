@@ -66,7 +66,8 @@ Weights: **OTD (35%) + Quality (30%) + Price Competitiveness (25%) + Delay Relia
 
 ## Automated Excel MIS Report (`openpyxl`)
 
-Running `python3 src/run_analysis.py` automatically builds [`outputs/Solar_Procurement_MIS_Report.xlsx`](outputs/Solar_Procurement_MIS_Report.xlsx) with 4 formatted worksheets:
+Running `python3 src/run_analysis.py` automatically builds **`outputs/Solar_Procurement_MIS_Report.xlsx`** with 4 formatted worksheets (borders, auto-filters, rounded numbers, conditional colors):
+- **[Download Excel MIS Report (`.xlsx`)](https://github.com/rahir19/solar-epc-procurement-analytics/raw/main/outputs/Solar_Procurement_MIS_Report.xlsx)** *(Note: GitHub does not render `.xlsx` files inline in the browser — click to download and open in Microsoft Excel / Google Sheets, or view the CSV previews directly in [`outputs/tables/`](outputs/tables/).)*
 - **`Executive Summary`** — Portfolio spend, PPV, OTD, quality & escalation KPIs
 - **`Vendor Scorecard`** — Color-coded `Tier A / B / C` conditional fills across all 28 vendors
 - **`BoM ABC & PPV`** — Category spend share, ABC class, budget vs. actual variance

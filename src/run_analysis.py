@@ -229,45 +229,105 @@ def build_excel_mis_report(
     scorecard: pd.DataFrame,
     out_path: Path,
 ) -> None:
-    """Generate a formatted executive Excel MIS report with openpyxl."""
+    """Generate a cleanly formatted executive Excel MIS report with openpyxl."""
+    from openpyxl.styles import Border, Side
+
     delayed = (
         pos[pos["delay_days"] > 7]
         .merge(sites[["site_id", "site_name", "state"]], on="site_id", how="left")
         .merge(vendors[["vendor_id", "vendor_name"]], on="vendor_id", how="left")
         .sort_values(["delay_days", "actual_total_inr"], ascending=[False, False])
-        [["po_id", "site_name", "state", "vendor_name", "bom_category", "promised_date", "delivered_date", "delay_days", "actual_total_inr", "quality_rejection_pct"]]
         .head(75)
+        .copy()
+    )
+    delayed["po_value_lakhs"] = (delayed["actual_total_inr"] / 1e5).round(2)
+    delayed = delayed[
+        ["po_id", "site_name", "state", "vendor_name", "bom_category", "promised_date", "delivered_date", "delay_days", "po_value_lakhs", "quality_rejection_pct"]
+    ].rename(
+        columns={
+            "po_id": "PO ID",
+            "site_name": "Solar Site",
+            "state": "State",
+            "vendor_name": "Vendor Name",
+            "bom_category": "BoM Category",
+            "promised_date": "Promised Date",
+            "delivered_date": "Delivered Date",
+            "delay_days": "Delay (Days)",
+            "po_value_lakhs": "PO Value (INR L)",
+            "quality_rejection_pct": "Rejection (%)",
+        }
     )
 
     exec_kpi = pd.DataFrame(
         [
-            {"KPI Metric": "Total Purchase Orders", "Value": f"{len(pos):,}"},
-            {"KPI Metric": "Solar Sites Covered", "Value": f"{pos['site_id'].nunique()}"},
-            {"KPI Metric": "Approved Vendors", "Value": f"{pos['vendor_id'].nunique()}"},
-            {"KPI Metric": "Total Actual Spend (INR Cr)", "Value": round(pos["actual_total_inr"].sum() / 1e7, 2)},
-            {"KPI Metric": "Total Budgeted Spend (INR Cr)", "Value": round(pos["budget_total_inr"].sum() / 1e7, 2)},
-            {"KPI Metric": "Net Price Variance (INR Lakhs)", "Value": round(pos["ppv_inr"].sum() / 1e5, 2)},
-            {"KPI Metric": "Overall On-Time Delivery (%)", "Value": round(pos["on_time_flag"].mean() * 100, 1)},
-            {"KPI Metric": "Average Quality Rejection (%)", "Value": round(pos["quality_rejection_pct"].mean(), 2)},
+            {"KPI Metric": "Total Purchase Orders", "Value": int(len(pos))},
+            {"KPI Metric": "Solar Sites Covered", "Value": int(pos["site_id"].nunique())},
+            {"KPI Metric": "Approved Vendors", "Value": int(pos["vendor_id"].nunique())},
+            {"KPI Metric": "Total Actual Spend (INR Cr)", "Value": round(float(pos["actual_total_inr"].sum() / 1e7), 2)},
+            {"KPI Metric": "Total Budgeted Spend (INR Cr)", "Value": round(float(pos["budget_total_inr"].sum() / 1e7), 2)},
+            {"KPI Metric": "Net Price Variance (INR Lakhs)", "Value": round(float(pos["ppv_inr"].sum() / 1e5), 2)},
+            {"KPI Metric": "Overall On-Time Delivery (%)", "Value": round(float(pos["on_time_flag"].mean() * 100), 2)},
+            {"KPI Metric": "Average Quality Rejection (%)", "Value": round(float(pos["quality_rejection_pct"].mean()), 2)},
             {"KPI Metric": "Critical Delayed POs (>7 days)", "Value": int((pos["delay_days"] > 7).sum())},
         ]
     )
 
-    v_out = scorecard[["vendor_id", "vendor_name", "primary_category", "payment_terms", "po_count", "total_spend_inr", "otd_pct", "avg_delay_days", "avg_rej_pct", "price_var_pct", "weighted_score", "vendor_tier"]].copy()
+    v_out = scorecard[
+        ["vendor_id", "vendor_name", "primary_category", "payment_terms", "po_count", "total_spend_inr", "otd_pct", "avg_delay_days", "avg_rej_pct", "price_var_pct", "weighted_score", "vendor_tier"]
+    ].copy()
     v_out["total_spend_cr"] = (v_out["total_spend_inr"] / 1e7).round(2)
     v_out = v_out.drop(columns=["total_spend_inr"])
+    for col in ["otd_pct", "avg_delay_days", "avg_rej_pct", "price_var_pct", "weighted_score"]:
+        v_out[col] = v_out[col].round(2)
+    v_out = v_out.rename(
+        columns={
+            "vendor_id": "Vendor ID",
+            "vendor_name": "Vendor Name",
+            "primary_category": "BoM Category",
+            "payment_terms": "Payment Terms",
+            "po_count": "PO Count",
+            "total_spend_cr": "Total Spend (INR Cr)",
+            "otd_pct": "OTD (%)",
+            "avg_delay_days": "Avg Delay (Days)",
+            "avg_rej_pct": "Quality Rej (%)",
+            "price_var_pct": "Price Var (%)",
+            "weighted_score": "Score (0-100)",
+            "vendor_tier": "Vendor Tier",
+        }
+    )
 
     c_out = cat_df.copy()
     c_out["actual_spend_cr"] = (c_out["actual_spend_inr"] / 1e7).round(2)
     c_out["budget_spend_cr"] = (c_out["budget_spend_inr"] / 1e7).round(2)
     c_out["ppv_lakhs"] = (c_out["ppv_inr"] / 1e5).round(2)
-    c_out = c_out[["abc_class", "bom_category", "po_count", "actual_spend_cr", "budget_spend_cr", "spend_share_pct", "ppv_lakhs", "ppv_pct", "otd_pct", "avg_delay_days", "avg_rej_pct"]]
+    for col in ["spend_share_pct", "ppv_pct", "otd_pct", "avg_delay_days", "avg_rej_pct"]:
+        c_out[col] = c_out[col].round(2)
+    c_out = c_out[
+        ["abc_class", "bom_category", "po_count", "actual_spend_cr", "budget_spend_cr", "spend_share_pct", "ppv_lakhs", "ppv_pct", "otd_pct", "avg_delay_days", "avg_rej_pct"]
+    ].rename(
+        columns={
+            "abc_class": "ABC Class",
+            "bom_category": "BoM Category",
+            "po_count": "PO Count",
+            "actual_spend_cr": "Actual Spend (INR Cr)",
+            "budget_spend_cr": "Budget Spend (INR Cr)",
+            "spend_share_pct": "Spend Share (%)",
+            "ppv_lakhs": "PPV (INR L)",
+            "ppv_pct": "PPV (%)",
+            "otd_pct": "OTD (%)",
+            "avg_delay_days": "Avg Delay (Days)",
+            "avg_rej_pct": "Quality Rej (%)",
+        }
+    )
 
     header_fill = PatternFill(start_color="1E3A5F", end_color="1E3A5F", fill_type="solid")
     header_font = Font(color="FFFFFF", bold=True, size=10)
+    zebra_fill = PatternFill(start_color="F8FAFC", end_color="F8FAFC", fill_type="solid")
     green_fill = PatternFill(start_color="DCFCE7", end_color="DCFCE7", fill_type="solid")
     amber_fill = PatternFill(start_color="FEF3C7", end_color="FEF3C7", fill_type="solid")
     red_fill = PatternFill(start_color="FEE2E2", end_color="FEE2E2", fill_type="solid")
+    thin = Side(border_style="thin", color="CBD5E1")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
         exec_kpi.to_excel(writer, sheet_name="Executive Summary", index=False)
@@ -278,28 +338,54 @@ def build_excel_mis_report(
         wb = writer.book
         for ws in wb.worksheets:
             ws.freeze_panes = "A2"
+            ws.views.sheetView[0].showGridLines = True
+            ws.row_dimensions[1].height = 24
             for col_idx in range(1, ws.max_column + 1):
                 cell = ws.cell(row=1, column=col_idx)
                 cell.fill = header_fill
                 cell.font = header_font
-                cell.alignment = Alignment(horizontal="center", vertical="center")
+                cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+                cell.border = border
                 max_len = max(len(str(ws.cell(row=r, column=col_idx).value or "")) for r in range(1, min(ws.max_row + 1, 100)))
-                ws.column_dimensions[get_column_letter(col_idx)].width = min(38, max(12, max_len + 3))
+                ws.column_dimensions[get_column_letter(col_idx)].width = min(40, max(14, max_len + 4))
+
+            for r in range(2, ws.max_row + 1):
+                ws.row_dimensions[r].height = 19
+                for c in range(1, ws.max_column + 1):
+                    cell = ws.cell(row=r, column=c)
+                    cell.border = border
+                    if r % 2 == 0:
+                        cell.fill = zebra_fill
+                    if isinstance(cell.value, float):
+                        cell.number_format = "#,##0.00"
+                        cell.alignment = Alignment(horizontal="right", vertical="center")
+                    elif isinstance(cell.value, int):
+                        cell.number_format = "#,##0"
+                        cell.alignment = Alignment(horizontal="right", vertical="center")
+                    else:
+                        cell.alignment = Alignment(horizontal="left", vertical="center")
 
         # Conditional fills on Vendor Tier column
         vs = wb["Vendor Scorecard"]
-        tier_col = v_out.columns.get_loc("vendor_tier") + 1
+        tier_col = v_out.columns.get_loc("Vendor Tier") + 1
         for r in range(2, vs.max_row + 1):
             val = str(vs.cell(row=r, column=tier_col).value)
             fill = green_fill if "Tier A" in val else amber_fill if "Tier B" in val else red_fill
             vs.cell(row=r, column=tier_col).fill = fill
+            vs.cell(row=r, column=tier_col).alignment = Alignment(horizontal="center", vertical="center")
 
         # Highlight severe delays (>= 14 days) on Delayed PO sheet
         ds = wb["Delayed PO Actions"]
-        d_col = delayed.columns.get_loc("delay_days") + 1
+        d_col = delayed.columns.get_loc("Delay (Days)") + 1
         for r in range(2, ds.max_row + 1):
             days = float(ds.cell(row=r, column=d_col).value or 0)
             ds.cell(row=r, column=d_col).fill = red_fill if days >= 14 else amber_fill
+            ds.cell(row=r, column=d_col).alignment = Alignment(horizontal="center", vertical="center")
+
+        # AutoFilter on data sheets
+        for name in ["Vendor Scorecard", "BoM ABC & PPV", "Delayed PO Actions"]:
+            ws = wb[name]
+            ws.auto_filter.ref = ws.dimensions
 
 
 def main() -> None:
